@@ -39,6 +39,9 @@ function App() {
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
+  const [showQuantityDialog, setShowQuantityDialog] = useState(false);
+  const [selectedComponent, setSelectedComponent] = useState(null);
+  const [quantityToAdd, setQuantityToAdd] = useState('');
 
   // Fetch components
   const fetchComponents = async () => {
