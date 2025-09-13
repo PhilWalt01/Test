@@ -384,8 +384,8 @@ function App() {
                       {suggestions.map((suggestion, index) => (
                         <div
                           key={suggestion.id}
-                          className={`p-3 cursor-pointer border-b border-gray-100 hover:bg-blue-50 ${
-                            index === activeSuggestion ? 'bg-blue-50' : ''
+                          className={`p-3 cursor-pointer border-b border-gray-100 hover:bg-blue-50 suggestion-item ${
+                            index === activeSuggestion ? 'bg-blue-50 suggestion-active' : ''
                           }`}
                           onClick={() => handleSuggestionClick(suggestion)}
                         >
