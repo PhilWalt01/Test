@@ -253,6 +253,9 @@ function App() {
       minimum_stock: 5,
       image_url: ''
     });
+    setSuggestions([]);
+    setShowSuggestions(false);
+    setActiveSuggestion(-1);
     setError('');
   };
 
