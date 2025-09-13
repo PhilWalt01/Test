@@ -1,34 +1,260 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Custom styles for the Electronic Components Inventory App */
+
+/* Line clamp utility for text truncation */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* Custom scrollbar for the modal */
+.max-h-[90vh]::-webkit-scrollbar {
+  width: 8px;
 }
 
-.App-link {
-    color: #61dafb;
+.max-h-[90vh]::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.max-h-[90vh]::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.max-h-[90vh]::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Custom gradient border for header */
+.border-gradient-to-r {
+  border-image: linear-gradient(to right, #3b82f6, #8b5cf6) 1;
+}
+
+/* Smooth animations */
+.transform {
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Hover effects for cards */
+.hover\:scale-105:hover {
+  transform: scale(1.05);
+}
+
+/* Focus styles for better accessibility */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Custom button styles */
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive grid adjustments */
+@media (max-width: 768px) {
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .xl\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Stock status indicator styles */
+.stock-indicator {
+  position: relative;
+}
+
+.stock-indicator::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 8px 8px 0 0;
+}
+
+.stock-indicator.in-stock::before {
+  background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.stock-indicator.low-stock::before {
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+
+.stock-indicator.out-of-stock::before {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+/* Custom modal backdrop */
+.modal-backdrop {
+  backdrop-filter: blur(4px);
+}
+
+/* Image loading states */
+.component-image {
+  transition: opacity 0.3s ease;
+}
+
+.component-image.loading {
+  opacity: 0.7;
+}
+
+/* Quantity control buttons */
+.quantity-btn {
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.quantity-btn:active {
+  transform: scale(0.95);
+}
+
+/* Statistics cards gradient backgrounds */
+.stats-card-blue {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.stats-card-green {
+  background: linear-gradient(135deg, #10b981, #047857);
+}
+
+.stats-card-purple {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.stats-card-orange {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+}
+
+/* Form input enhancements */
+.form-input {
+  transition: all 0.2s ease;
+}
+
+.form-input:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+/* Action button hover effects */
+.action-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.action-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.action-btn:hover::before {
+  left: 100%;
+}
+
+/* Category badge styles */
+.category-badge {
+  font-weight: 500;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* Responsive text sizing */
+@media (max-width: 640px) {
+  .text-4xl {
+    font-size: 2rem;
+  }
+  
+  .text-3xl {
+    font-size: 1.5rem;
+  }
+  
+  .text-2xl {
+    font-size: 1.25rem;
+  }
+}
+
+/* Error and success states */
+.error-state {
+  border-left: 4px solid #ef4444;
+}
+
+.success-state {
+  border-left: 4px solid #10b981;
+}
+
+/* Custom checkbox and radio styles */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #3b82f6;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  .bg-gradient-to-r,
+  .bg-gradient-to-br {
+    background: white !important;
+    color: black !important;
+  }
 }
