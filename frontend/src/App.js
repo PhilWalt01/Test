@@ -149,7 +149,7 @@ function App() {
     );
 
     setSuggestions(filtered.slice(0, 5)); // Limit to 5 suggestions
-    setShowSuggestions(filtered.length > 0);
+    setShowSuggestions(filtered.length > 0 && !editingComponent); // Don't show suggestions when editing
     setActiveSuggestion(-1);
   };
 
