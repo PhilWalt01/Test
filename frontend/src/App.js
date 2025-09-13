@@ -35,6 +35,11 @@ function App() {
     image_url: ''
   });
 
+  // Autocomplete state
+  const [suggestions, setSuggestions] = useState([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [activeSuggestion, setActiveSuggestion] = useState(-1);
+
   // Fetch components
   const fetchComponents = async () => {
     try {
