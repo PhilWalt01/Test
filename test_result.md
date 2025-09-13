@@ -234,7 +234,6 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Create Component CRUD API endpoints"
     - "Component management form (add/edit)"
     - "Quantity controls (add/remove)"
     - "Statistics dashboard"
