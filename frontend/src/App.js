@@ -281,6 +281,9 @@ function App() {
     setSuggestions([]);
     setShowSuggestions(false);
     setActiveSuggestion(-1);
+    setShowQuantityDialog(false);
+    setSelectedComponent(null);
+    setQuantityToAdd('');
     setError('');
   };
 
