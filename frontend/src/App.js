@@ -333,25 +333,102 @@ function App() {
                 {editingComponent ? 'Modifier le Composant' : 'Ajouter un Composant'}
               </h2>
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
+                <div className="relative">
                   <label className="block text-sm font-medium text-gray-700 mb-1">Nom</label>
                   <input
                     type="text"
                     value={formData.name}
-                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    onChange={(e) => handleInputChange('name', e.target.value)}
+                    onKeyDown={(e) => handleKeyDown(e, 'name')}
+                    onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
+                    onFocus={(e) => filterSuggestions(e.target.value, 'name')}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Tapez le nom du composant..."
                     required
                   />
+                  
+                  {/* Suggestions dropdown */}
+                  {showSuggestions && suggestions.length > 0 && (
+                    <div className="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-48 overflow-y-auto">
+                      <div className="p-2 text-xs text-gray-500 border-b">
+                        💡 Composants similaires trouvés - cliquez pour ajouter de la quantité
+                      </div>
+                      {suggestions.map((suggestion, index) => (
+                        <div
+                          key={suggestion.id}
+                          className={`p-3 cursor-pointer border-b border-gray-100 hover:bg-blue-50 ${
+                            index === activeSuggestion ? 'bg-blue-50' : ''
+                          }`}
+                          onClick={() => handleSuggestionClick(suggestion)}
+                        >
+                          <div className="flex items-center space-x-3">
+                            <img 
+                              src={suggestion.image_url || COMPONENT_IMAGES[0]} 
+                              alt={suggestion.name}
+                              className="w-10 h-10 object-cover rounded"
+                            />
+                            <div className="flex-1">
+                              <div className="font-medium text-gray-900">{suggestion.name}</div>
+                              <div className="text-sm text-gray-500">Réf: {suggestion.reference}</div>
+                              <div className="text-xs text-gray-400">Stock: {suggestion.quantity} • {suggestion.unit_price}€</div>
+                            </div>
+                            <div className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                              +Stock
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <div>
+                
+                <div className="relative">
                   <label className="block text-sm font-medium text-gray-700 mb-1">Référence</label>
                   <input
                     type="text"
                     value={formData.reference}
-                    onChange={(e) => setFormData({...formData, reference: e.target.value})}
+                    onChange={(e) => handleInputChange('reference', e.target.value)}
+                    onKeyDown={(e) => handleKeyDown(e, 'reference')}
+                    onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
+                    onFocus={(e) => filterSuggestions(e.target.value, 'reference')}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Tapez la référence du composant..."
                     required
                   />
+                  
+                  {/* Suggestions dropdown for reference */}
+                  {showSuggestions && suggestions.length > 0 && formData.reference.length >= 2 && (
+                    <div className="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-48 overflow-y-auto">
+                      <div className="p-2 text-xs text-gray-500 border-b">
+                        💡 Composants similaires trouvés - cliquez pour ajouter de la quantité
+                      </div>
+                      {suggestions.map((suggestion, index) => (
+                        <div
+                          key={suggestion.id}
+                          className={`p-3 cursor-pointer border-b border-gray-100 hover:bg-blue-50 ${
+                            index === activeSuggestion ? 'bg-blue-50' : ''
+                          }`}
+                          onClick={() => handleSuggestionClick(suggestion)}
+                        >
+                          <div className="flex items-center space-x-3">
+                            <img 
+                              src={suggestion.image_url || COMPONENT_IMAGES[0]} 
+                              alt={suggestion.name}
+                              className="w-10 h-10 object-cover rounded"
+                            />
+                            <div className="flex-1">
+                              <div className="font-medium text-gray-900">{suggestion.name}</div>
+                              <div className="text-sm text-gray-500">Réf: {suggestion.reference}</div>
+                              <div className="text-xs text-gray-400">Stock: {suggestion.quantity} • {suggestion.unit_price}€</div>
+                            </div>
+                            <div className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                              +Stock
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
