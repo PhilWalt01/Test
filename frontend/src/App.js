@@ -134,6 +134,76 @@ function App() {
     }
   };
 
+  // Filter components for suggestions
+  const filterSuggestions = (value, field) => {
+    if (!value || value.length < 2) {
+      setSuggestions([]);
+      setShowSuggestions(false);
+      return;
+    }
+
+    const filtered = components.filter(component => 
+      component[field].toLowerCase().includes(value.toLowerCase()) ||
+      component.name.toLowerCase().includes(value.toLowerCase()) ||
+      component.reference.toLowerCase().includes(value.toLowerCase())
+    );
+
+    setSuggestions(filtered.slice(0, 5)); // Limit to 5 suggestions
+    setShowSuggestions(filtered.length > 0);
+    setActiveSuggestion(-1);
+  };
+
+  // Handle form input change with autocomplete
+  const handleInputChange = (field, value) => {
+    setFormData({...formData, [field]: value});
+    
+    // Trigger suggestions for name and reference fields
+    if (field === 'name' || field === 'reference') {
+      filterSuggestions(value, field);
+    }
+  };
+
+  // Handle suggestion selection
+  const handleSuggestionClick = (component) => {
+    setShowSuggestions(false);
+    setSuggestions([]);
+    
+    // Show quantity update dialog
+    const quantity = prompt(`Ajouter une quantité au composant "${component.name}" (Stock actuel: ${component.quantity}):`);
+    if (quantity && !isNaN(quantity) && parseInt(quantity) > 0) {
+      updateQuantity(component.id, parseInt(quantity));
+    }
+  };
+
+  // Handle keyboard navigation in suggestions
+  const handleKeyDown = (e, field) => {
+    if (!showSuggestions) return;
+
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
+        setActiveSuggestion(prev => 
+          prev < suggestions.length - 1 ? prev + 1 : prev
+        );
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        setActiveSuggestion(prev => prev > 0 ? prev - 1 : -1);
+        break;
+      case 'Enter':
+        e.preventDefault();
+        if (activeSuggestion >= 0) {
+          handleSuggestionClick(suggestions[activeSuggestion]);
+        }
+        break;
+      case 'Escape':
+        setShowSuggestions(false);
+        setSuggestions([]);
+        setActiveSuggestion(-1);
+        break;
+    }
+  };
+
   // Handle delete
   const handleDelete = async (componentId) => {
     if (!window.confirm('Êtes-vous sûr de vouloir supprimer ce composant ?')) return;
