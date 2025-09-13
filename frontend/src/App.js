@@ -170,12 +170,34 @@ function App() {
   const handleSuggestionClick = (component) => {
     setShowSuggestions(false);
     setSuggestions([]);
-    
-    // Show quantity update dialog
-    const quantity = prompt(`Ajouter une quantité au composant "${component.name}" (Stock actuel: ${component.quantity}):`);
-    if (quantity && !isNaN(quantity) && parseInt(quantity) > 0) {
-      updateQuantity(component.id, parseInt(quantity));
+    setSelectedComponent(component);
+    setShowQuantityDialog(true);
+  };
+
+  // Handle quantity addition
+  const handleQuantityAddition = async () => {
+    if (!quantityToAdd || isNaN(quantityToAdd) || parseInt(quantityToAdd) <= 0) {
+      setError('Veuillez saisir une quantité valide');
+      return;
     }
+
+    try {
+      await updateQuantity(selectedComponent.id, parseInt(quantityToAdd));
+      setShowQuantityDialog(false);
+      setSelectedComponent(null);
+      setQuantityToAdd('');
+      setShowAddForm(false); // Close the add form
+      setError(''); // Clear any errors
+    } catch (err) {
+      setError('Erreur lors de l\'ajout de la quantité');
+    }
+  };
+
+  // Cancel quantity dialog
+  const cancelQuantityDialog = () => {
+    setShowQuantityDialog(false);
+    setSelectedComponent(null);
+    setQuantityToAdd('');
   };
 
   // Handle keyboard navigation in suggestions
